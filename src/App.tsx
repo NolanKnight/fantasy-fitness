@@ -1,16 +1,19 @@
-import { AuthKitProvider } from "@workos-inc/authkit-react";
+import { AuthKitProvider, useAuth } from "@workos-inc/authkit-react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthGate } from "./components/AuthGate";
-import { ConvexClientProvider } from "./providers/ConvexClientProvider";
 import { CompetitionPage } from "./pages/CompetitionPage";
 import { GroupPage } from "./pages/GroupPage";
 import { HomePage } from "./pages/HomePage";
+import { ConvexProviderWithAuthKit } from "@convex-dev/workos";
+import { ConvexReactClient } from "convex/react";
 
 const workosClientId = import.meta.env.VITE_WORKOS_CLIENT_ID;
 const redirectUri =
   import.meta.env.VITE_WORKOS_REDIRECT_URI || window.location.origin;
 
 export default function App() {
+  const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL);
+  
   if (!workosClientId) {
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
@@ -31,7 +34,7 @@ export default function App() {
 
   return (
     <AuthKitProvider clientId={workosClientId} redirectUri={redirectUri}>
-      <ConvexClientProvider>
+      <ConvexProviderWithAuthKit client={convex} useAuth={useAuth}>
         <BrowserRouter>
           <AuthGate>
             <Routes>
@@ -45,7 +48,7 @@ export default function App() {
             </Routes>
           </AuthGate>
         </BrowserRouter>
-      </ConvexClientProvider>
+      </ConvexProviderWithAuthKit>
     </AuthKitProvider>
   );
 }

@@ -26,10 +26,3 @@ export const store = mutation({
     });
   },
 });
-
-export const debugIdentity = query({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.auth.getUserIdentity();
-  },
-});

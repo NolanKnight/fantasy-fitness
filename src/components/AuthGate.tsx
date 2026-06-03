@@ -1,5 +1,5 @@
 import { useAuth } from "@workos-inc/authkit-react";
-import { useConvexAuth, useMutation, useQuery } from "convex/react";
+import { useConvexAuth, useMutation } from "convex/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { api } from "../../convex/_generated/api";
 
@@ -12,19 +12,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const storeUser = useMutation(api.users.store);
   const [syncError, setSyncError] = useState<string | null>(null);
 
-  const identity = useQuery(api.users.debugIdentity);
-  console.log(identity);
-  
   useEffect(() => {
-    // console.log("convexAuthenticated changed", convexAuthenticated);
-  }, [convexAuthenticated]);
-  
-  useEffect(() => {
-    // console.log("convexLoading changed", convexLoading);
-  }, [convexLoading]);
-
-  useEffect(() => {
-    // console.log("useEffect");
     if (!user || !convexAuthenticated) {
       return;
     }
@@ -39,9 +27,6 @@ export function AuthGate({ children }: { children: ReactNode }) {
         );
       });
   }, [user, convexAuthenticated, storeUser]);
-
-  // console.log("convexLoading", convexLoading);
-  // console.log("convexAuthenticated", convexAuthenticated);
 
   if (workosLoading || (user && convexLoading)) {
     return (

@@ -27,6 +27,7 @@
     "vite": "^8.0.12"
   },
   "dependencies": {
+    "@convex-dev/workos": "^0.0.3",
     "@workos-inc/authkit-react": "^0.16.1",
     "convex": "^1.40.0",
     "react": "^19.2.7",
